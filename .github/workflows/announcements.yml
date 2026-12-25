@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Preview EuroLLM on five notices or refresh the published list
+        description: Publish the latest notices or preview five EuroLLM translations
         type: choice
         options:
-          - preview
           - refresh
-        default: preview
+          - preview
+        default: refresh
 
 permissions:
   contents: write
@@ -26,7 +26,6 @@ jobs:
     timeout-minutes: 90
     env:
       ANNOUNCEMENTS_SOURCE_URL: ${{ vars.ANNOUNCEMENTS_SOURCE_URL }}
-      ANNOUNCEMENTS_TRANSLATOR: ${{ (inputs.mode == 'preview' && 'eurollm') || vars.ANNOUNCEMENTS_TRANSLATOR || 'opus' }}
       ANNOUNCEMENTS_MODE: ${{ inputs.mode || 'refresh' }}
       HF_HUB_DISABLE_TELEMETRY: '1'
     steps:
@@ -36,29 +35,15 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: scripts/requirements.txt
-      - uses: actions/cache@v4
-        if: env.ANNOUNCEMENTS_TRANSLATOR == 'opus'
+      - uses: actions/cache@v5
         with:
-          path: ~/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-el-en
-          key: opus-mt-tc-big-el-en-v1
-      - uses: actions/cache@v4
-        if: env.ANNOUNCEMENTS_TRANSLATOR == 'eurollm'
-        with:
-          path: |
-            ~/.cache/huggingface/hub/models--lmstudio-community--EuroLLM-9B-Instruct-GGUF
+          path: ~/.cache/huggingface/hub/models--lmstudio-community--EuroLLM-9B-Instruct-GGUF
           key: eurollm-9b-instruct-q4-k-m-v1
-      - name: Install the OPUS-MT runtime
-        if: env.ANNOUNCEMENTS_TRANSLATOR == 'opus'
-        run: |
-          python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -r scripts/requirements.txt
       - name: Install the EuroLLM runtime
-        if: env.ANNOUNCEMENTS_TRANSLATOR == 'eurollm'
         env:
           CMAKE_BUILD_PARALLEL_LEVEL: '4'
         run: |
-          python -m pip install 'lxml>=5.3,<7' 'huggingface-hub>=0.32,<2'
-          python -m pip install --prefer-binary 'llama-cpp-python>=0.3.16,<0.4' \
+          python -m pip install --prefer-binary -r scripts/requirements.txt \
             --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Fetch and translate the latest notices
         run: |
