@@ -1,32 +1,30 @@
 {
   "schema": 1,
   "model": "utter-project/EuroLLM-9B-Instruct",
-  "translation_version": "52c2e9ff5aafdc38c8ff5acd45b46814e5cfe47d2af81a11ae9852e693ac0a4d",
-  "updated_at": "2026-12-25T19:01:31+02:00",
+  "translation_version": "d570025f3cb3f2c44d5bb7181dcae8b7cedf4b7d3a68f01f8a42bd706ece8791",
+  "updated_at": "2026-12-25T20:14:46+02:00",
   "announcements": [
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/epikairopoiimeno-programma-exetastikis-periodou-ianouariou-2027/",
       "published": "2026-12-24T11:13:45+02:00",
-      "title": "Επικαιροποιημένο πρόγραμμα εξεταστικής περιόδου Ιανουαρίου 2027",
-      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p><div>\n<h2>Επικαιροποιημένο πρόγραμμα εξεταστικής περιόδου Ιανουαρίου 2027</h2>\n<p>An update to the examination schedule for the following course is announced. The examination will take place <strong>18:00–21:00</strong> instead of 15:00–18:00.</p>\n<p><strong>Monday 18 January 2027, 18:00–21:00</strong><br>\nΦΣ-ΦΓ802 – New Greek Literature III-B: Issues in Literary Theory<br>\nPostgraduate · YE · Lecturer: A. Boukouvala<br>\nRoom 1A</p>\n</div>\n</div>",
+      "title": "Updated examination schedule for January 2027",
+      "body_html": "<div class=\"notice-body\"><div>\n<h2>Updated examination schedule for January 2027</h2>\n<p>An update to the examination schedule for the following course is announced. The examination will take place <strong>18:00–21:00</strong> instead of 15:00–18:00.</p>\n<p><strong>Monday 18 January 2027, 18:00–21:00</strong><br>\nΦΣ-ΦΓ802 – New Greek Literature III-B: Issues in Literary Theory<br>\nFinal year · ECTS · Lecturer: A. Boukouvala<br>\nRoom 1A</p>\n</div>\n</div>",
       "excerpt": false,
-      "fingerprint": "155aaa6c5dd86ce74297f342bd8888f1019c5c9d6be8c4f83b0637ede3287fe1",
-      "translation_incomplete": true
+      "fingerprint": "155aaa6c5dd86ce74297f342bd8888f1019c5c9d6be8c4f83b0637ede3287fe1"
     },
     {
       "url": "https://philosophy.uoi.gr/proslipseis-prokiryxeis-theseon/prosklisi-ekdilosis-endiaferontos-tmimatos-filosofias-panepistimiou-ioanninon-gia-ypovoli-aitiseon-apo-neous-epistimones-katochous-didaktorikou-sto-plaisio-ylopoiisis-tis-praxis-apoktisi-akadima-6/",
       "published": "2026-12-24T11:06:58+02:00",
-      "title": "ΠΡΟΣΚΛΗΣΗ ΕΚΔΗΛΩΣΗΣ ΕΝΔΙΑΦΕΡΟΝΤΟΣ ΤΜΗΜΑΤΟΣ ΦΙΛΟΣΟΦΙΑΣ ΠΑΝΕΠΙΣΤΗΜΙΟΥ ΙΩΑΝΝΙΝΩΝ ΓΙΑ ΥΠΟΒΟΛΗ ΑΙΤΗΣΕΩΝ ΑΠΟ ΝΕΟΥΣ ΕΠΙΣΤΗΜΟΝΕΣ ΚΑΤΟΧΟΥΣ ΔΙΔΑΚΤΟΡΙΚΟΥ ΣΤΟ ΠΛΑΙΣΙΟ ΥΛΟΠΟΙΗΣΗΣ ΤΗΣ ΠΡΑΞΗΣ «ΑΠΟΚΤΗΣΗ ΑΚΑΔΗΜΑΪΚΗΣ ΔΙΔΑΚΤΙΚΗΣ ΕΜΠΕΙΡΙΑΣ ΣΤΟ ΠΑΝΕΠΙΣΤΗΜΙΟ ΙΩΑΝΝΙΝΩΝ ΣΤΟ ΑΚΑΔΗΜΑΪΚΟ ΕΤΟΣ 2026-2027»",
-      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p></div>",
+      "title": "INVITATION TO EXPRESS INTEREST FROM THE DEPARTMENT OF PHILOSOPHY OF THE UNIVERSITY OF IOANNINA FOR SUBMISSION OF APPLICATIONS FROM YOUNG ACADEMICS HOLDING A DOCTORAL DEGREE WITHIN THE CONTEXT OF THE IMPLEMENTATION OF THE ACTION 'ACQUISITION OF ACADEMIC TEACHING EXPERIENCE AT THE UNIVERSITY OF IOANNINA IN THE ACADEMIC YEAR 2026-2027'",
+      "body_html": "<div class=\"notice-body\"></div>",
       "excerpt": true,
-      "fingerprint": "a3416b25602de5c3db2c300fc419eebf4acfdcc1a30a5f0024d699a98a1581bd",
-      "translation_incomplete": true
+      "fingerprint": "a3416b25602de5c3db2c300fc419eebf4acfdcc1a30a5f0024d699a98a1581bd"
     },
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/exetasi-mathimatos-istoria-tou-kinimatografou-fs-te707-tetarti-20-ianouariou-2027-1100/",
       "published": "2026-12-22T12:45:07+02:00",
-      "title": "Εξέταση μαθήματος «Ιστορία του Κινηματογράφου» (ΦΣ-ΤΕ707Exam for the course 'History of Cinema' ( 20 ) – Wednesday 2027, 11:00",
-      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p><div>\n<h2>Εξέταση μαθήματος «Ιστορία του Κινηματογράφου» (ΦΣ-ΤΕ707January 20 Ιανουαρίου 2027, 11:00</h2>\n<p>The exam for the course <strong>ΦΣ-ΤΕ707 History of Cinema</strong> will take place as follows:</p>\n<p><strong>Wednesday 20 January 2027, 11:00</strong><br>\nRoom 258, Faculty of Fine Arts</p>\n</div>\n</div>",
+      "title": "Εξέταση μαθήματος «Ιστορία του Κινηματογράφου» (ΦΣ-ΤΕ707) – Τετάρτη 20 Ιανουαρίου 2027, 11:00",
+      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p><div>\n<h2>Εξέταση μαθήματος «Ιστορία του Κινηματογράφου» (ΦΣ-ΤΕ707) – Τετάρτη 20 Ιανουαρίου 2027, 11:00</h2>\n<p>The exam for the course <strong>ΦΣ-ΤΕ707 «History of Cinema»</strong> will take place as follows:</p>\n<p><strong>Wednesday 20 January 2027, 11:00</strong><br>\nRoom 258, School of Fine Arts</p>\n</div>\n</div>",
       "excerpt": false,
       "fingerprint": "652a2d7ea976ec52c8bb9e69dba852469d36ba80a37c7c8120c4b8700abf09d4",
       "translation_incomplete": true
@@ -42,11 +40,10 @@
     {
       "url": "https://philosophy.uoi.gr/proslipseis-prokiryxeis-theseon/ellino-vretaniko-programma-ypotrofion-vracheias-diarkeias-gia-to-akadimaiko-etos-2026-2027-6os-kyklos/",
       "published": "2026-12-22T11:36:00+02:00",
-      "title": "Greek-British Short-Term Scholarship Programme for the Academic Year 2026-2027 (6ος ΚΥΚΛΟΣ)",
-      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p></div>",
+      "title": "Greek-British Short-Term Scholarship Programme for the Academic Year 2026-2027 (6th Cycle)",
+      "body_html": "<div class=\"notice-body\"></div>",
       "excerpt": true,
-      "fingerprint": "a301dd5b9f0be96cb456e8b3233078c71b268ac817940b086ed09c37e5d9cfbe",
-      "translation_incomplete": true
+      "fingerprint": "a301dd5b9f0be96cb456e8b3233078c71b268ac817940b086ed09c37e5d9cfbe"
     },
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/allagi-oras-mathimatos-archaias-ellinikis-filosofias-i-tetarti-23-dekemvriou-0900-1200/",
@@ -59,7 +56,7 @@
     {
       "url": "https://philosophy.uoi.gr/proslipseis-prokiryxeis-theseon/enimerosi-endiaferomenon-gia-ti-chorigisi-kata-ta-akadimaika-eti-2017-18-2018-19-2019-20-2020-21-2021-22-2022-23-2023-24-2024-25-kai-2025-26-klironomia-theodorou-manousi/",
       "published": "2026-12-21T09:42:46+02:00",
-      "title": "Ενημέρωση ενδιαφερομένων για τη χορήγηση, κατά τα ακαδημαϊκά έτη 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25 and 2025-26 (Theodore Manou's Legacy)",
+      "title": "Ενημέρωση ενδιαφερομένων για τη χορήγηση, κατά τα ακαδημαϊκά έτη 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25 και 2025-26 (Κληρονομία Θεοδώρου Μανούση)",
       "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p></div>",
       "excerpt": true,
       "fingerprint": "fe3c041e78b154945f0cf97960d262716243b9a42e8935d5c7e156b5595c0059",
@@ -84,11 +81,10 @@
     {
       "url": "https://philosophy.uoi.gr/proslipseis-prokiryxeis-theseon/prosklisi-chorigisis-ypotrofion-apo-ta-esoda-tou-klirodotimatos-p-kokkorou-gia-to-akadimaiko-etos-2025-2026/",
       "published": "2026-12-19T17:45:02+02:00",
-      "title": "Πρόσκληση χορήγησης υποτροφιών από τα έσοδα του Κληροδοτήματος Π. Κόκκορου για το ακαδημαϊκό έτος 2025 – 2026",
-      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p></div>",
+      "title": "Invitation to apply for scholarships from the income of the P. Kokkoros Endowment for the academic year 2025 – 2026",
+      "body_html": "<div class=\"notice-body\"></div>",
       "excerpt": true,
-      "fingerprint": "643e2315a546ce8dca9d77eed675cbb1070dd91511ed7e2b45afa2da857fee25",
-      "translation_incomplete": true
+      "fingerprint": "643e2315a546ce8dca9d77eed675cbb1070dd91511ed7e2b45afa2da857fee25"
     }
   ]
 }
