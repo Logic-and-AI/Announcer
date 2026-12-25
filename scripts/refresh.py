@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
-from context_translation import MODEL, VERSION, EuroLLMTranslator
+from context_translation import MODEL, REUSABLE_VERSIONS, VERSION, EuroLLMTranslator
 from pipeline import ATHENS, get, parse_wordpress, plain_text, translate_notice, web_url, write_page
 
 
@@ -46,7 +46,7 @@ def load_posts(source, download=get):
 def make_snapshot(posts, previous, translate, *, now=None):
     previous = previous or {}
     compatible = (previous.get("schema") == SCHEMA and previous.get("model") == MODEL
-                  and previous.get("translation_version") == VERSION)
+                  and previous.get("translation_version") in REUSABLE_VERSIONS)
     saved = {entry["url"]: entry for entry in previous["announcements"]
              if not entry.get("translation_incomplete")} if compatible else {}
     announcements = []
@@ -73,7 +73,7 @@ def make_snapshot(posts, previous, translate, *, now=None):
         announcements.append(entry)
         translated_count += 1
 
-    if compatible and announcements == previous["announcements"]:
+    if compatible and previous.get("translation_version") == VERSION and announcements == previous["announcements"]:
         return previous, translated_count
     return {
         "schema": SCHEMA,

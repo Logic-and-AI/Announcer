@@ -3,7 +3,9 @@
 import json
 import os
 import re
+from collections import Counter, defaultdict, deque
 from hashlib import sha256
+from unicodedata import combining, normalize
 
 from pipeline import GREEK, split_text
 
@@ -33,27 +35,65 @@ Use the following terms when the Greek actually refers to them:
 κληροδότημα → endowment
 Use ordinary sentence case for titles. Preserve procedural requirements and uncertainty in the source."""
 
-PROMPT = TRANSLATION_RULES + """
+MARKER_PROMPT = TRANSLATION_RULES + """
 Copy every marker such as [[KEEP_0]] exactly once and keep it in its original fragment and order. The markers represent exact
 facts such as dates, times, course codes, or contact details. Add no new numbers, codes, or links."""
 
-RECOVERY_PROMPT = TRANSLATION_RULES + """
-Use source_context to understand the full phrase. Translate only the listed fragments. Dates, times, numbers, codes, and links
-from the context will be inserted separately, so leave those values out of the translations."""
+PROMPT = TRANSLATION_RULES + """
+Translate each fragment as a complete passage. Write weekdays and month names in full in English. Copy the original digits,
+dates, time ranges, course codes, links, and contact details exactly and in the same order within each fragment."""
 
-VERSION = sha256((PROMPT + RECOVERY_PROMPT + WEIGHTS_REPO + WEIGHTS_FILE + "-2").encode()).hexdigest()
+VERSION = sha256((PROMPT + MARKER_PROMPT + WEIGHTS_REPO + WEIGHTS_FILE + "-4").encode()).hexdigest()
+REUSABLE_VERSIONS = {
+    VERSION,
+    "52c2e9ff5aafdc38c8ff5acd45b46814e5cfe47d2af81a11ae9852e693ac0a4d",
+    "c0b3c8c19e98a9669c436373b1404e01d7afb78d6db61f7d431a607762e91b9d",
+}
+
+def month_key(name):
+    return "".join(char for char in normalize("NFD", name.casefold()) if not combining(char))
+
+
+GREEK_MONTHS = "Ιανουαρίου Φεβρουαρίου Μαρτίου Απριλίου Μαΐου Ιουνίου Ιουλίου Αυγούστου Σεπτεμβρίου Οκτωβρίου Νοεμβρίου Δεκεμβρίου".split()
+ENGLISH_MONTHS = "January February March April May June July August September October November December".split()
+MONTH_NAMES = {month_key(name): name for name in ENGLISH_MONTHS}
+MONTH_VARIANTS = set(ENGLISH_MONTHS)
+for greek, english in zip(GREEK_MONTHS, ENGLISH_MONTHS, strict=True):
+    decomposed = normalize("NFD", greek)
+    unaccented = normalize("NFC", decomposed.replace("\u0301", ""))
+    MONTH_NAMES[month_key(greek)] = english
+    MONTH_VARIANTS.update((greek, decomposed, unaccented, month_key(greek)))
+
+MONTH = "(?i:" + "|".join(map(re.escape, sorted(MONTH_VARIANTS))) + ")"
+MONTH_DAY = rf"(?:\d{{1,2}}[ \t]+{MONTH}|{MONTH}[ \t]+\d{{1,2}})"
+WRITTEN_DATE = rf"(?:{MONTH}[ \t]+\d{{4}}|{MONTH_DAY}(?:(?:[ \t]*,[ \t]*|[ \t]+)\d{{4}})?)"
+DASH = r"[ \t]*[–—−-][ \t]*"
+CLOCK_RANGE_WORD = r"[ \t]+(?i:to|έως|μέχρι)[ \t]+"
+MERIDIEM = r"(?i:[ap]\.?[ \t]*m\.?|[πμ]\.?[ \t]*μ\.?)(?!\w)"
+GREEK_MERIDIEM = re.compile(r"(?i:(π|μ)\.?[ \t]*μ\.?)(?!\w)")
+CLOCK = rf"\d{{1,2}}:\d{{2}}(?::\d{{2}})?(?:[ \t]*{MERIDIEM})?"
+NUMBER = r"[+−-]?\d+(?:[.,/]\d+)*"
+NUMBER_RANGE = rf"{NUMBER}{DASH}\d+(?:[.,/]\d+)*(?![\d.:/,])"
 
 MARKER = re.compile(r"\[\[KEEP_\d+\]\]")
 MARKER_VARIANT = re.compile(r"\[\s*\[\s*KEEP\s*_\s*([0-9]+)\s*\]\s*\]", re.IGNORECASE)
 PROTECTED = re.compile(
-    r"\[\[KEEP_\d+\]\]"
-    r"|https?://[^\s<>]+"
-    r"|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}"
-    r"|(?<!\w)[A-ZΑ-Ω]{2,}(?:[-–][A-ZΑ-Ω]+)*[-–]?\d{2,}[A-ZΑ-Ω]*(?!\w)"
-    r"|\d{1,2}:\d{2}(?::\d{2})?(?:[ \t]*[–—−-][ \t]*\d{1,2}:\d{2}(?::\d{2})?)?"
-    r"|\+?\d+(?:[.,/]\d+)*(?:[ \t]*[–—−-][ \t]*\d+(?:[.,/]\d+)*(?![\d.:/,]))?"
+    rf"(?P<marker>{MARKER.pattern})"
+    r"|(?P<link>https?://[^\s<>]+)"
+    r"|(?P<email>[\w.+-]+@[\w.-]+\.[A-Za-z]{2,})"
+    r"|(?P<code>(?<!\w)[A-ZΑ-Ω]{2,}(?:[-–][A-ZΑ-Ω]+)*[-–]?\d{2,}[A-ZΑ-Ω]*(?!\w))"
+    rf"|(?P<written_date>(?<!\w){WRITTEN_DATE}(?!\w))"
+    r"|(?P<numeric_date>(?<!\w)(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})(?![\w/-]))"
+    rf"|(?P<time_range>(?<!\d){CLOCK}(?:{DASH}|{CLOCK_RANGE_WORD}|(?=\d{{1,2}}:)){CLOCK}(?!\d))"
+    rf"|(?P<time>(?<!\d){CLOCK}(?!\d))"
+    rf"|(?P<percentage_range>{NUMBER_RANGE}[ \t]*%)"
+    rf"|(?P<number_range>{NUMBER_RANGE})"
+    rf"|(?P<percentage>{NUMBER}[ \t]*%)"
+    rf"|(?P<number>{NUMBER})"
 )
-FACT_SPLIT = re.compile(f"({PROTECTED.pattern})")
+GREEK_WORD = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]{2,}")
+ENGLISH_LETTER = re.compile(r"[A-Za-z]")
+RANGE_DASHES = str.maketrans("–—−", "---")
 
 
 def protect_fragments(fragments):
@@ -81,17 +121,86 @@ def split_fragment(text):
     return [unmask(piece, originals) for piece in pieces]
 
 
+def has_english_text(text):
+    return bool(ENGLISH_LETTER.search(text)) and not GREEK_WORD.search(text)
+
+
+def display_fact(fact):
+    value = fact.group()
+    if fact.lastgroup == "written_date":
+        parts = re.findall(r"\w+", normalize("NFC", value))
+        if len(parts) == 2 and len(parts[1]) == 4 and parts[1].isdigit():
+            return f"{MONTH_NAMES[month_key(parts[0])]} {parts[1]}"
+        day, month, *year = parts if parts[0].isdigit() else (parts[1], parts[0], *parts[2:])
+        return " ".join([day, MONTH_NAMES[month_key(month)], *year])
+    if fact.lastgroup in {"time", "time_range"}:
+        value = GREEK_MERIDIEM.sub(lambda suffix: "am" if suffix.group(1).casefold() == "π" else "pm", value)
+        return re.sub(CLOCK_RANGE_WORD, "–", value)
+    return value
+
+
+def fact_key(fact):
+    value = display_fact(fact)
+    if fact.lastgroup in {"numeric_date", "time_range", "time", "number_range", "percentage_range", "percentage", "number"}:
+        return "".join(value.translate(RANGE_DASHES).split())
+    return value
+
+
+def grouped_facts(text):
+    groups = defaultdict(list)
+    for fact in PROTECTED.finditer(text):
+        groups[fact.lastgroup].append(fact)
+    return groups
+
+
+def align_facts(originals, translated):
+    original_keys = list(map(fact_key, originals))
+    translated_keys = list(map(fact_key, translated))
+    if Counter(original_keys) == Counter(translated_keys):
+        by_key = defaultdict(deque)
+        for key, fact in zip(original_keys, originals, strict=True):
+            by_key[key].append(fact)
+        return [by_key[key].popleft() for key in translated_keys]
+
+    # One value can be corrected when the other values of this kind still line up.
+    if len(originals) == len(translated):
+        changes = [new for old, new in zip(original_keys, translated_keys, strict=True) if old != new]
+        if len(changes) == 1 and changes[0] not in original_keys:
+            return originals
+    return None
+
+
+def restore_literal_fragment(source, candidate):
+    if not GREEK.search(PROTECTED.sub("", source)):
+        return PROTECTED.sub(display_fact, source)
+    if not isinstance(candidate, str) or not has_english_text(PROTECTED.sub("", candidate)):
+        return None
+    original_groups = grouped_facts(source)
+    translated_groups = grouped_facts(candidate)
+    if original_groups.keys() != translated_groups.keys():
+        return None
+    replacements = {}
+    for kind, translated in translated_groups.items():
+        aligned = align_facts(original_groups[kind], translated)
+        if aligned is None:
+            return None
+        for new, original in zip(translated, aligned, strict=True):
+            replacements[new.start()] = display_fact(original)
+    return PROTECTED.sub(lambda fact: replacements[fact.start()], candidate).strip()
+
+
 def restore_fragment(source, candidate, originals):
     if not GREEK.search(source):
-        return unmask(source, originals)
+        return PROTECTED.sub(display_fact, unmask(source, originals))
     if not isinstance(candidate, str) or not candidate.strip():
         return None
     candidate = MARKER_VARIANT.sub(lambda match: f"[[KEEP_{match.group(1).lstrip('0') or '0'}]]", candidate).strip()
     if MARKER.findall(source) != MARKER.findall(candidate):
         return None
-    if candidate == source or PROTECTED.search(MARKER.sub("", candidate)):
+    remainder = MARKER.sub("", candidate)
+    if not has_english_text(remainder) or PROTECTED.search(remainder):
         return None
-    return unmask(candidate, originals)
+    return PROTECTED.sub(display_fact, unmask(candidate, originals))
 
 
 class EuroLLMTranslator:
@@ -104,12 +213,19 @@ class EuroLLMTranslator:
             from huggingface_hub import hf_hub_download
             from llama_cpp import Llama
 
+            gpu_layers = int(os.environ.get("EUROLLM_GPU_LAYERS", "0"))
+            if gpu_layers:
+                from llama_cpp import llama_supports_gpu_offload
+
+                if not llama_supports_gpu_offload():
+                    raise RuntimeError("GPU translation requires a CUDA-enabled llama-cpp-python build.")
             model_path = hf_hub_download(WEIGHTS_REPO, WEIGHTS_FILE)
             self.llm = Llama(
                 model_path=model_path,
                 chat_format="chatml",
                 n_ctx=CONTEXT_TOKENS,
                 n_threads=min(4, os.cpu_count() or 1),
+                n_gpu_layers=gpu_layers,
                 verbose=False,
             )
 
@@ -141,12 +257,10 @@ class EuroLLMTranslator:
             raise ValueError("EuroLLM did not complete the translation.")
         return json.loads(content)
 
-    def request(self, title, fragments, *, source_context=None):
+    def request(self, title, fragments, *, masked=False):
         context = {"title_context": title[:350], "fragments": fragments}
-        if source_context is not None:
-            context["source_context"] = source_context
         source_json = json.dumps(context, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
-        messages = [{"role": "system", "content": PROMPT if source_context is None else RECOVERY_PROMPT},
+        messages = [{"role": "system", "content": MARKER_PROMPT if masked else PROMPT},
                     {"role": "user", "content": source_json}]
         result = self.completion(messages, len(fragments))
         translations = result.get("translations") if isinstance(result, dict) else None
@@ -154,43 +268,34 @@ class EuroLLMTranslator:
             raise ValueError("EuroLLM returned the wrong number of text fragments.")
         return translations
 
-    def translate_around_facts(self, title, fragment):
-        # Odd positions hold exact source facts. Only the surrounding Greek text goes to the model for translation.
-        parts = FACT_SPLIT.split(fragment)
-        positions = [index for index in range(0, len(parts), 2) if GREEK.search(parts[index])]
-        if not positions:
-            return fragment
+    def retry_fragment(self, title, fragment):
+        masked, originals = protect_fragments([fragment])
+        if not GREEK.search(masked[0]):
+            return PROTECTED.sub(display_fact, fragment)
         try:
-            translations = self.request(title, [parts[index].strip() for index in positions], source_context=fragment)
+            candidate = self.request(title, masked, masked=True)[0]
+            translated = restore_fragment(masked[0], candidate, originals)
+            if translated is not None:
+                return translated
         except ValueError:
-            self.used_source_text = True
-            return fragment
-        for index, translated in zip(positions, translations, strict=True):
-            original = parts[index]
-            translated = restore_fragment(original.strip(), translated, {})
-            if translated is None:
-                self.used_source_text = True
-                continue
-            leading = original[:len(original) - len(original.lstrip())]
-            trailing = original[len(original.rstrip()):]
-            parts[index] = leading + translated + trailing
-        return "".join(parts)
+            pass
+        self.used_source_text = True
+        return fragment
 
     def translate_group(self, title, fragments):
         if not any(GREEK.search(fragment) for fragment in fragments):
             return fragments
-        masked, originals = protect_fragments(fragments)
         try:
-            translations = self.request(title, masked)
+            translations = self.request(title, fragments)
         except ValueError:
             if len(fragments) == 1:
-                return [self.translate_around_facts(title, fragments[0])]
+                return [self.retry_fragment(title, fragments[0])]
             middle = len(fragments) // 2
             return self.translate_group(title, fragments[:middle]) + self.translate_group(title, fragments[middle:])
         results = []
-        for fragment, source, candidate in zip(fragments, masked, translations, strict=True):
-            translated = restore_fragment(source, candidate, originals)
-            results.append(translated if translated is not None else self.translate_around_facts(title, fragment))
+        for fragment, candidate in zip(fragments, translations, strict=True):
+            translated = restore_literal_fragment(fragment, candidate)
+            results.append(translated if translated is not None else self.retry_fragment(title, fragment))
         return results
 
     def __call__(self, texts):
