@@ -148,6 +148,10 @@ def translate_notice(notice, translate):
         leading = original[:len(original) - len(original.lstrip())]
         trailing = original[len(original.rstrip()):]
         setattr(element, field, leading + value + trailing)
+    if getattr(translate, "used_source_text", False):
+        note = html.Element("p", attrib={"class": "muted"})
+        note.text = "Some text is shown in Greek. See the original notice for the full announcement."
+        body.insert(0, note)
     return title, html.tostring(body, encoding="unicode", with_tail=False)
 
 

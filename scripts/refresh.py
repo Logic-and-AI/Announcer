@@ -14,7 +14,7 @@ from pipeline import ATHENS, get, parse_wordpress, plain_text, translate_notice,
 
 
 SOURCE = "https://philosophy.uoi.gr/wp-json/wp/v2/posts"
-COUNT = 20
+COUNT = 10
 SCHEMA = 1
 
 
@@ -47,7 +47,8 @@ def make_snapshot(posts, previous, translate, *, now=None):
     previous = previous or {}
     compatible = (previous.get("schema") == SCHEMA and previous.get("model") == MODEL
                   and previous.get("translation_version") == VERSION)
-    saved = {entry["url"]: entry for entry in previous["announcements"]} if compatible else {}
+    saved = {entry["url"]: entry for entry in previous["announcements"]
+             if not entry.get("translation_incomplete")} if compatible else {}
     announcements = []
     translated_count = 0
     for post in posts:
@@ -59,14 +60,17 @@ def make_snapshot(posts, previous, translate, *, now=None):
             announcements.append(cached)
             continue
         title, body = translate_notice(post, translate)
-        announcements.append({
+        entry = {
             "url": post.url,
             "published": published,
             "title": title,
             "body_html": body,
             "excerpt": post.excerpt,
             "fingerprint": fingerprint,
-        })
+        }
+        if getattr(translate, "used_source_text", False):
+            entry["translation_incomplete"] = True
+        announcements.append(entry)
         translated_count += 1
 
     if compatible and announcements == previous["announcements"]:
@@ -119,7 +123,10 @@ def main():
             print(report)
         return
     write_page(args.output, json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
-    print(f"Prepared {len(posts)} announcements. Translated {count} new or edited posts.")
+    print(f"Prepared {len(posts)} announcements. Processed {count} with EuroLLM.")
+    incomplete = sum(entry.get("translation_incomplete", False) for entry in snapshot["announcements"])
+    if incomplete:
+        print(f"{incomplete} announcements include source text retained after validation.")
 
 
 if __name__ == "__main__":
