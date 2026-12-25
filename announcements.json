@@ -1,167 +1,94 @@
 {
   "schema": 1,
-  "model": "Helsinki-NLP/opus-mt-tc-big-el-en",
-  "updated_at": "2026-12-25T15:12:54+02:00",
+  "model": "utter-project/EuroLLM-9B-Instruct",
+  "translation_version": "52c2e9ff5aafdc38c8ff5acd45b46814e5cfe47d2af81a11ae9852e693ac0a4d",
+  "updated_at": "2026-12-25T19:01:31+02:00",
   "announcements": [
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/epikairopoiimeno-programma-exetastikis-periodou-ianouariou-2027/",
       "published": "2026-12-24T11:13:45+02:00",
-      "title": "Updated Examination Schedule January 2027",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Updated Examination Schedule January 2027</h2>\n<p>A change in the exam schedule for the following course is announced. The exam will be conducted <strong>18:00–21:00</strong> instead of 15:00:00.</p>\n<p><strong>Monday, January 18, 2027, 18:0021:00</strong><br>\nFS-FG802 – New Greek Literature III-B: Literature Theory Issues<br>\nUndergraduate · TE · Teacher: A. Bukuvala<br>\nRoom 1A</p>\n</div>\n</div>",
+      "title": "Επικαιροποιημένο πρόγραμμα εξεταστικής περιόδου Ιανουαρίου 2027",
+      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p><div>\n<h2>Επικαιροποιημένο πρόγραμμα εξεταστικής περιόδου Ιανουαρίου 2027</h2>\n<p>An update to the examination schedule for the following course is announced. The examination will take place <strong>18:00–21:00</strong> instead of 15:00–18:00.</p>\n<p><strong>Monday 18 January 2027, 18:00–21:00</strong><br>\nΦΣ-ΦΓ802 – New Greek Literature III-B: Issues in Literary Theory<br>\nPostgraduate · YE · Lecturer: A. Boukouvala<br>\nRoom 1A</p>\n</div>\n</div>",
       "excerpt": false,
-      "fingerprint": "155aaa6c5dd86ce74297f342bd8888f1019c5c9d6be8c4f83b0637ede3287fe1"
+      "fingerprint": "155aaa6c5dd86ce74297f342bd8888f1019c5c9d6be8c4f83b0637ede3287fe1",
+      "translation_incomplete": true
     },
     {
       "url": "https://philosophy.uoi.gr/proslipseis-prokiryxeis-theseon/prosklisi-ekdilosis-endiaferontos-tmimatos-filosofias-panepistimiou-ioanninon-gia-ypovoli-aitiseon-apo-neous-epistimones-katochous-didaktorikou-sto-plaisio-ylopoiisis-tis-praxis-apoktisi-akadima-6/",
       "published": "2026-12-24T11:06:58+02:00",
-      "title": "INVITATION OF AN INTERESTING DEPARTMENT OF PHILOSOPHY OF IOANNINA UNIVERSITY FOR SUBMISSION OF REQUESTS BY NEW SCIENTISTS OF TEACHERS OF TEACHING AT THE CONTENT'S FRAMEWORK \"REVENTION OF ACADEMIC TEACHING EXPERIENCE AT THE UNIVERSITY OF IARIES\"",
-      "body_html": "<div class=\"notice-body\"></div>",
+      "title": "ΠΡΟΣΚΛΗΣΗ ΕΚΔΗΛΩΣΗΣ ΕΝΔΙΑΦΕΡΟΝΤΟΣ ΤΜΗΜΑΤΟΣ ΦΙΛΟΣΟΦΙΑΣ ΠΑΝΕΠΙΣΤΗΜΙΟΥ ΙΩΑΝΝΙΝΩΝ ΓΙΑ ΥΠΟΒΟΛΗ ΑΙΤΗΣΕΩΝ ΑΠΟ ΝΕΟΥΣ ΕΠΙΣΤΗΜΟΝΕΣ ΚΑΤΟΧΟΥΣ ΔΙΔΑΚΤΟΡΙΚΟΥ ΣΤΟ ΠΛΑΙΣΙΟ ΥΛΟΠΟΙΗΣΗΣ ΤΗΣ ΠΡΑΞΗΣ «ΑΠΟΚΤΗΣΗ ΑΚΑΔΗΜΑΪΚΗΣ ΔΙΔΑΚΤΙΚΗΣ ΕΜΠΕΙΡΙΑΣ ΣΤΟ ΠΑΝΕΠΙΣΤΗΜΙΟ ΙΩΑΝΝΙΝΩΝ ΣΤΟ ΑΚΑΔΗΜΑΪΚΟ ΕΤΟΣ 2026-2027»",
+      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p></div>",
       "excerpt": true,
-      "fingerprint": "a3416b25602de5c3db2c300fc419eebf4acfdcc1a30a5f0024d699a98a1581bd"
+      "fingerprint": "a3416b25602de5c3db2c300fc419eebf4acfdcc1a30a5f0024d699a98a1581bd",
+      "translation_incomplete": true
     },
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/exetasi-mathimatos-istoria-tou-kinimatografou-fs-te707-tetarti-20-ianouariou-2027-1100/",
       "published": "2026-12-22T12:45:07+02:00",
-      "title": "Course examination \"History of Cinema\" (FS-TE707) – Wednesday, January 20, 2027, 11:00",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Course examination \"History of Cinema\" (FS-TE707) – Wednesday, January 20, 2027, 11:00</h2>\n<p>The examination of the course <strong>FS-TE707 \"History of Cinema\"</strong> will be carried out as follows:</p>\n<p><strong>Wednesday 20 January 2027, 11:00</strong><br>\nRoom 258, School of Fine Arts</p>\n</div>\n</div>",
+      "title": "Εξέταση μαθήματος «Ιστορία του Κινηματογράφου» (ΦΣ-ΤΕ707Exam for the course 'History of Cinema' ( 20 ) – Wednesday 2027, 11:00",
+      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p><div>\n<h2>Εξέταση μαθήματος «Ιστορία του Κινηματογράφου» (ΦΣ-ΤΕ707January 20 Ιανουαρίου 2027, 11:00</h2>\n<p>The exam for the course <strong>ΦΣ-ΤΕ707 History of Cinema</strong> will take place as follows:</p>\n<p><strong>Wednesday 20 January 2027, 11:00</strong><br>\nRoom 258, Faculty of Fine Arts</p>\n</div>\n</div>",
       "excerpt": false,
-      "fingerprint": "652a2d7ea976ec52c8bb9e69dba852469d36ba80a37c7c8120c4b8700abf09d4"
+      "fingerprint": "652a2d7ea976ec52c8bb9e69dba852469d36ba80a37c7c8120c4b8700abf09d4",
+      "translation_incomplete": true
     },
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/exetasi-mathimatos-istoria-tis-technis-v-tetarti-27-ianouariou-2027-1200-1400/",
       "published": "2026-12-22T12:39:21+02:00",
-      "title": "Course examination \"History of Art V\" – Wednesday 27 January 2027, 12:0014:00",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Course examination \"History of Art V\" – Wednesday 27 January 2027, 12:0014:00</h2>\n<p>The examination of the course <strong>\"History of Art V\"</strong> will be carried out as follows:</p>\n<p><strong>Wednesday 27 January 2027, 12:0014:00</strong><br>\nHalls 258, 259, 260 and 248 (Central Library)</p>\n</div>\n</div>",
+      "title": "Exam for the course «History of Art V» – Wednesday 27 January 2027, 12:00–14:00",
+      "body_html": "<div class=\"notice-body\"><div>\n<h2>Exam for the course 'History of Art V' – Wednesday 27 January 2027, 12:00–14:00</h2>\n<p>The exam for the course <strong>'History of Art V'</strong> will take place as follows:</p>\n<p><strong>Wednesday 27 January 2027, 12:00–14:00</strong><br>\nRooms 258, 259, 260 and 248 (Central Library)</p>\n</div>\n</div>",
       "excerpt": false,
       "fingerprint": "9876129abce127e952c67f606e62ee0ea607f56b03e39a25b08598612e91936c"
     },
     {
       "url": "https://philosophy.uoi.gr/proslipseis-prokiryxeis-theseon/ellino-vretaniko-programma-ypotrofion-vracheias-diarkeias-gia-to-akadimaiko-etos-2026-2027-6os-kyklos/",
       "published": "2026-12-22T11:36:00+02:00",
-      "title": "HELLENIC-BRITAINARY PROGRAMME OF RHODES FOR THE ACADEMIC YEAR 2026-2027 (6th CYCLE)",
-      "body_html": "<div class=\"notice-body\"></div>",
+      "title": "Greek-British Short-Term Scholarship Programme for the Academic Year 2026-2027 (6ος ΚΥΚΛΟΣ)",
+      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p></div>",
       "excerpt": true,
-      "fingerprint": "a301dd5b9f0be96cb456e8b3233078c71b268ac817940b086ed09c37e5d9cfbe"
+      "fingerprint": "a301dd5b9f0be96cb456e8b3233078c71b268ac817940b086ed09c37e5d9cfbe",
+      "translation_incomplete": true
     },
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/allagi-oras-mathimatos-archaias-ellinikis-filosofias-i-tetarti-23-dekemvriou-0900-1200/",
       "published": "2026-12-22T11:19:43+02:00",
-      "title": "Changing the course time of Ancient Greek Philosophy I – Wednesday, December 23, 09:0012:00",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>\n    Changing the course time of Ancient Greek Philosophy I – Wednesday, December 23, 09:0012:00<br>\n  </h2>\n<p>Dear students, dear students,</p>\n<p>\n    the last lesson <strong>Ancient Greek Philosophy I</strong> will be held extraordinary at a different time than usual.\n  </p>\n<p>\n    <strong>Wednesday, December 23, 2026, 09:0012:00</strong><br>\n    Room 1B\n  </p>\n<p><strong>Happy holidays!</strong></p>\n<p><em>Dimitrios Vasilakis</em></p>\n</div>\n</div>",
+      "title": "Change of Ancient Greek Philosophy I class time – Wednesday 23 December, 09:00–12:00",
+      "body_html": "<div class=\"notice-body\"><div>\n<h2>\n    Change of Ancient Greek Philosophy I class time – Wednesday 23 December 09:00–12:00<br>\n  </h2>\n<p>Dear female students, dear male students,</p>\n<p>\n    the last class <strong>of Ancient Greek Philosophy I</strong> will take place exceptionally at a different time than usual.\n  </p>\n<p>\n    <strong>Wednesday 23 December 2026, 09:00–12:00</strong><br>\n    Room 1B\n  </p>\n<p><strong>Merry Christmas!</strong></p>\n<p><em>Merry Christmas and a Happy New Year!]]</em></p>\n</div>\n</div>",
       "excerpt": false,
       "fingerprint": "e49a02de8935538fc2acc4f224d0aad3dfb0dd19d62785c9ba03a18bc721cd8e"
     },
     {
       "url": "https://philosophy.uoi.gr/proslipseis-prokiryxeis-theseon/enimerosi-endiaferomenon-gia-ti-chorigisi-kata-ta-akadimaika-eti-2017-18-2018-19-2019-20-2020-21-2021-22-2022-23-2023-24-2024-25-kai-2025-26-klironomia-theodorou-manousi/",
       "published": "2026-12-21T09:42:46+02:00",
-      "title": "Information of interested parties on the granting, during the academic years 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25 and 2025-26 (Theodorou Manousis Heritage)",
-      "body_html": "<div class=\"notice-body\"></div>",
+      "title": "Ενημέρωση ενδιαφερομένων για τη χορήγηση, κατά τα ακαδημαϊκά έτη 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25 and 2025-26 (Theodore Manou's Legacy)",
+      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p></div>",
       "excerpt": true,
-      "fingerprint": "fe3c041e78b154945f0cf97960d262716243b9a42e8935d5c7e156b5595c0059"
+      "fingerprint": "fe3c041e78b154945f0cf97960d262716243b9a42e8935d5c7e156b5595c0059",
+      "translation_incomplete": true
     },
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/anavoli-mathimatos-eidika-themata-archaias-ellinikis-ontologias-kai-gnosiologias-anaplirosi-tetarti-23-dekemvriou-2/",
       "published": "2026-12-21T09:39:02+02:00",
-      "title": "Postponing course \"Special Topics of Ancient Greek Ontology and Knowledgeology\" – Refill Wednesday, December 23",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Postponing course \"Special Topics of Ancient Greek Ontology and Knowledgeology\" – Refill Wednesday, December 23</h2>\n<p>The lesson of Mr. Panayiotis Iliopoulos <strong>\"Special Topics of Ancient Greek Ontology and Knowledgeology\"</strong>, which is held in Room 1B, the <strong>Monday, December 21, 12:0015:00</strong>, <strong>postponed</strong>.</p>\n<p><strong>Refill: Wednesday, December 23, 15:00:00</strong><br>\nRoom 1B</p>\n</div>\n</div>",
+      "title": "Postponement of the course «Special Topics in Ancient Greek Ontology and Epistemology» – Make-up class on Wednesday 23 December",
+      "body_html": "<div class=\"notice-body\"><div>\n<h2>Postponement of the course «Special Topics in Ancient Greek Ontology and Epistemology» – Make-up class on Wednesday 23 December</h2>\n<p>The course of Mr. Panagiotis Iliopoulos <strong>«Special Topics in Ancient Greek Ontology and Epistemology»</strong>, which takes place in room 1B, on <strong>Monday 21 December, 12:00–15:00</strong>, <strong>is postponed</strong>.</p>\n<p><strong>Make-up class: Wednesday 23 December, 15:00–18:00</strong><br>\nRoom 1B</p>\n</div>\n</div>",
       "excerpt": false,
       "fingerprint": "33edac39a2fdd094f14055f9d2f5b442c0405b845a93302185321c4af274b1c4"
     },
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/anavoli-mathimatos-eidika-themata-archaias-ellinikis-ontologias-kai-gnosiologias-anaplirosi-tetarti-23-dekemvriou/",
       "published": "2026-12-21T09:35:03+02:00",
-      "title": "Postponing course \"Special Topics of Ancient Greek Ontology and Knowledgeology\" – Refill Wednesday, December 23",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>\n    Postponing course \"Special Topics of Ancient Greek Ontology and Knowledgeology\" – Refill Wednesday, December 23<br>\n  </h2>\n<p>\n    The lesson of Mr. Panayiotis Iliopoulos <strong>\"Special Topics of Ancient Greek Ontology and Knowledgeology\"</strong>, which is held in Room 1B, the <strong>Monday, December 21, 12:0015:00</strong>, <strong>postponed</strong>.\n  </p>\n<p>\n    <strong>Refill: Wednesday, December 23, 15:00:00</strong><br>\n    Room 1B\n  </p>\n</div>\n</div>",
+      "title": "Postponement of the course «Special Topics in Ancient Greek Ontology and Epistemology» – Make-up class on Wednesday 23 December",
+      "body_html": "<div class=\"notice-body\"><div>\n<h2>\n    Postponement of the course «Special Topics in Ancient Greek Ontology and Epistemology» – Make-up class on Wednesday 23 December<br>\n  </h2>\n<p>\n    The course of Mr. Panagiotis Iliopoulos <strong>«Special Topics in Ancient Greek Ontology and Epistemology»</strong>, which takes place in room 1B, on <strong>Monday 21 December, 12:00–15:00</strong>, <strong>is postponed</strong>.\n  </p>\n<p>\n    <strong>Make-up class: Wednesday 23 December, 15:00–18:00</strong><br>\n    Room 1B\n  </p>\n</div>\n</div>",
       "excerpt": false,
       "fingerprint": "b7f328686a5c661ff9a507253e1d300e994f47d18dab9068374918d77d31ba03"
     },
     {
       "url": "https://philosophy.uoi.gr/proslipseis-prokiryxeis-theseon/prosklisi-chorigisis-ypotrofion-apo-ta-esoda-tou-klirodotimatos-p-kokkorou-gia-to-akadimaiko-etos-2025-2026/",
       "published": "2026-12-19T17:45:02+02:00",
-      "title": "Invitation to grant scholarships from the income of the P. Kokkoros Legacy for the academic year 2025 – 2026",
-      "body_html": "<div class=\"notice-body\"></div>",
+      "title": "Πρόσκληση χορήγησης υποτροφιών από τα έσοδα του Κληροδοτήματος Π. Κόκκορου για το ακαδημαϊκό έτος 2025 – 2026",
+      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p></div>",
       "excerpt": true,
-      "fingerprint": "643e2315a546ce8dca9d77eed675cbb1070dd91511ed7e2b45afa2da857fee25"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/metaptychiaka/proskliseis-gia-ypotrofies/",
-      "published": "2026-12-16T14:14:01+02:00",
-      "title": "Invitations to Scholarships",
-      "body_html": "<div class=\"notice-body\"></div>",
-      "excerpt": true,
-      "fingerprint": "bec3551bda4a24c5caafa669aff3c26f47141b30f3d1777a67682a40255045d7"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/didaktorika/axiologisi-programmaton-didaktorikon-spoudon-2026-2027-erotimatologio-eos-29-dekemvriou/",
-      "published": "2026-12-16T14:07:36+02:00",
-      "title": "Evaluation of the Circle of Doctoral Studies for the academic year 20262027 (Department of Philosophy)",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>\n    PhD Study Cycle Assessment 20262027: questionnaire through December 29<br>\n  </h2>\n<p>Dear PhD candidates/s,</p>\n<p>\n    <strong>From December 10 to 29 2026</strong> you can participate in the online evaluation questionnaire of the Circle of Doctoral Studies (PhD) of the Department of Philosophy.<br>\n    <strong>Deadline for submission: Tuesday, December 29, 2026</strong>\n  </p>\n<p>\n    The questionnaire aims to assess the quality and effectiveness of your Department's PhD Course and record suggestions for its improvement. You can answer at any time from your mobile or PC.\n  </p>\n<p>\n    Access is made directly through the link sent to the e-mail addresses (e-mail) of the doctoral candidates, without the need to log in to an account or register personal information.\n  </p>\n<p>\n    <a href=\"https://docs.google.com/forms/d/e/1FAIpQLScBmH7ouGK1LGMHcrNvZF2xs54uL9rXXIUPtUcXwb0Vtn0dlA/viewform\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Philosophy Department Questionnaire Link</strong></a>\n  </p>\n<p>\n    The questionnaire includes <strong>28 short questions</strong> (24 closed type and 4 optional open) on the organization, supervision, educational and research activities and overall experience of doctoral studies. <strong>absolutely anonymous</strong>, need about <strong>10 Minutes</strong> and the data will be exploited solely for statistical purposes.\n  </p>\n<p>\n    The questionnaire is part of the continuous evaluation for Quality Assurance of the University of Ioannina, which is why it is very important to receive your answers. Your opinion and experience help us to identify both the positive elements and the points in need of improvement.\n  </p>\n<p><em>From the Quality Assurance Unit (MODIP) of the University of Ioannina</em></p>\n</div>\n</div>",
-      "excerpt": false,
-      "fingerprint": "45c86541e5c90970c8a2708dca715eb4b077505f8f8921ea411f7defbc9319be"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/ekdiloseis/prosklisi-symmetochis-foititon-se-bip-gia-ti-dimokratia-aitiseis-eos-24-dekemvriou/",
-      "published": "2026-12-16T14:04:17+02:00",
-      "title": "Call for students to participate in BIP for Democracy – Applications by December 24",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Call for students to participate in BIP for Democracy – Applications by December 24</h2>\n<p>The Department of Philosophy of the University of Ioannina invites interested parties to apply for participation in the <strong>Blended Intensive Programme (BIP)</strong> on the subject of <strong>democracy</strong>, which is organized in collaboration with the University of Perugia and the University of Clermont Auvergne.</p>\n<p><strong>Week-by-week:</strong> Clermont-Ferrand, 2430 May 2027<br>\n<strong>Deadline for applications:</strong> Thursday, December 24, 2026</p>\n<p>The program also includes a series of online lectures from February to May 2027.</p>\n<h3>Who can participate</h3>\n<ul>\n<li>To <strong>nine (9)</strong> Undergraduate students of the 5th, 6th, 7th or 8th semester or by degree.</li>\n<li>To <strong>two (2)</strong> graduate students of the Department of Philosophy.</li>\n</ul>\n<p>The ranking will be based on the score so far. A prerequisite is a very good knowledge of the English language (B2). An interview will be held before the final selection.</p>\n<h3>Submit Applications</h3>\n<p>Applications and necessary supporting documents are sent electronically to Mr. Christos Zago, at<br>\n<a>chzagkos@uoi.gr</a>,<br>\n<strong>until Thursday, December 24, 2026</strong>.</p>\n<p><a href=\"https://philosophy.uoi.gr/ekdiloseis/prosklisi-symmetochis-foititon-se-bip-gia-ti-dimokratia-aitiseis-eos-24-dekemvriou/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Invitation to participate (PDF)</strong></a></p>\n</div>\n</div>",
-      "excerpt": false,
-      "fingerprint": "35c6f10114c8d4467ed481bea99d86a562aa3db4cc55068fbc345f463fccef7d"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/simantikes/oristikos-katalogos-diagrafenton-foititon-trion-pou-syblirosan-tin-anotati-diarkeia-foitisis-me-to-peras-tis-epanaliptikis-exetastikis-septemvriou-2026/",
-      "published": "2026-12-16T11:00:59+02:00",
-      "title": "Definitive list of students/three who completed the maximum duration of study at the conclusion of the September 2026 re-examination",
-      "body_html": "<div class=\"notice-body\"></div>",
-      "excerpt": true,
-      "fingerprint": "0010ef168b73551d396342a0a124c5814d0c88307a232568594c0fe525d7162c"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/ekdiloseis/filosofia-kinimatografos-mia-petalouda-pano-ston-omo-pebti-17-dekemvriou/",
-      "published": "2026-12-15T17:45:58+02:00",
-      "title": "Philosophy & Cinema: \"A Butterfly on the Shoulder\" – Thursday, December 17",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Philosophy &amp; Cinema: \"A Butterfly on the Shoulder\" – Thursday, December 17</h2>\n<p>The Department of Philosophy, in collaboration with the Department of Architectural Engineering of the University of Ioannina and the Municipality of Ioannites, invite you to <strong>6th Cycle of Cinematic Screenings and Invited Speeches</strong> the Laboratory <strong>Philosophy &amp; Cinema</strong>, with this year's tribute to <strong>Political Cinema</strong>.</p>\n<p><strong>Thursday, December 17th, 19:30</strong><br>\nPapazoglios Textile School</p>\n<p><strong>A Butterfly on the Shoulder / Un Papillon sur l’paule</strong><br>\nJacques Deray, 1978<br>\n<em>France, 95</em></p>\n<p></p>\n<h3>Invited speakers/s</h3>\n<ul>\n<li><strong>Fotini Vaki</strong>, Associate Professor of the Department of Political Science &amp; History of P.C.E.</li>\n<li><strong>Christos Grigoriou</strong>, Assistant Professor of the Department of Philosophy of P.I.</li>\n</ul>\n<p><strong>Organizing committee:</strong> Lea Mela, Stathis Papastathopoulos, Maria Kriara</p>\n<p><em>The tribute takes place as part of the Action \"The University in the City\", with the kind support of the Rizarios Foundation.</em></p>\n</div>\n</div>",
-      "excerpt": false,
-      "fingerprint": "f265883fc940b66c20573b051cd4d4cae99bef465d2cb6e83033a9fbccb37b78"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/ekdiloseis/dialexi-tou-alexander-nehamas-sagp-2026-meso-zoom-tetarti-16-dekemvriou-1900/",
-      "published": "2026-12-14T16:20:46+02:00",
-      "title": "Lecture by Alexander Nehamas (SAGP 2026) via Zoom – Wednesday, December 16, 19:00",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Lecture by Alexander Nehamas (SAGP 2026) via Zoom – Wednesday, December 16, 19:00</h2>\n<p>The Society for Ancient Greek Philosophy (SAGP) organizes the <strong>SAGP Distinguished Lectureship 2026</strong> with the speaker <strong>Alexander Nehamas</strong>, Emeritus Professor of Philosophy and Comparative Literature, Princeton University.</p>\n<p><strong>«On the Road Again: How Parmenides’ “Ways of Inquiry” Lead to Plato»</strong><br>\nWednesday, December 16, 2026, 19:00 (Greece time) – 12:00 Eastern US time<br>\nOnline, via Zoom</p>\n<p><strong>Summary:</strong> The speaker argues that Parmenides, a dualist in every respect, distinguishes in his poem only two \"streets of inquiry\", in accordance with the preliminary statement of the goddess, the structure of the poem and the argument for the nature of the Being in quote B8. He will contrast this view with the pro-triad reading positions of John Palmer and Matt Evans, arguing that the existence of three streets makes incomprehensible what the path of \"Not dangerous\" means.</p>\n<p><strong>The speaker:</strong> Alexander Nehamas is a leading scholar of ancient Greek philosophy, aesthetics, Nietzsche and the theory of literature. <em>Virtues of Authenticity: Essays on Plato and Socrates</em> and <em>The Art of Living: Socratic Reflections from Plato to Foucault</em> and is a co-translator of the Platonic <em>Symposium</em> and his <em>Phaedrus</em>.</p>\n<h3>Participation</h3>\n<p>To register, email to<br>\n<a>SAGPcontact@gmail.com</a>.<br>\nThe event will take place in English. After it is finished, a video recording will be made available to SAGP members via YouTube.</p>\n</div>\n</div>",
-      "excerpt": false,
-      "fingerprint": "768381edabd7f5006c88d36a400d47857ebf6e2125619cace4fbf2a07d5d75a2"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/proptychiaka/ektakti-dialexi-sti-glossologia-tetarti-16-dekemvriou-1200-1500/",
-      "published": "2026-12-14T16:12:49+02:00",
-      "title": "Special lecture in Linguistics – Wednesday, December 16, 12:0015:00",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Special lecture in Linguistics – Wednesday, December 16, 12:0015:00</h2>\n<p>It is announced that an emergency lecture will be held for the course <strong>\"Linguistics\" (ET 5th semester)</strong>.</p>\n<p><strong>Wednesday, December 16th, 12:0015:00</strong><br>\nRoom 3 (ground floor building of the Department of Philosophy)</p>\n<p><em>The lesson teacher<br>\nA. Predza</em></p>\n</div>\n</div>",
-      "excerpt": false,
-      "fingerprint": "3a3f76d8a07d940b7dd8519e6ad918e0e2868fa2c4b70308f2637611622da1c1"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/proptychiaka/katataktiries-exetaseis-2026-katalogos-ypopsifion-pou-dikaiountai-symmetochis/",
-      "published": "2026-12-14T16:01:07+02:00",
-      "title": "Qualifying exams 2026: List of candidates eligible to participate",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Qualifying exams 2026: List of candidates eligible to participate</h2>\n<p>Candidates with the following protocol numbers qualify for participation in the qualifying examinations of the Department of Philosophy for the academic year 2026-2027 and are invited to come to them in accordance with the program announced.</p>\n<p><strong>The tests will be conducted in Room 1A.</strong></p>\n<table>\n<thead>\n<tr>\n<th>No. Prot.</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>45310/3-11-2026</td>\n</tr>\n<tr>\n<td>48049/16-11-2026</td>\n</tr>\n<tr>\n<td>47612/12-11-2026</td>\n</tr>\n<tr>\n<td>47321/11-11-2026</td>\n</tr>\n<tr>\n<td>47083/10-11-2026</td>\n</tr>\n<tr>\n<td>47066/10-11-2026</td>\n</tr>\n<tr>\n<td>47062/10-11-2026</td>\n</tr>\n<tr>\n<td>45491/4-11-2026</td>\n</tr>\n<tr>\n<td>45329/3-11-2026</td>\n</tr>\n<tr>\n<td>45324/3-11-2026</td>\n</tr>\n<tr>\n<td>45342/3-11-2026</td>\n</tr>\n<tr>\n<td>45320/3-11-2026</td>\n</tr>\n<tr>\n<td>45298/3-11-2026</td>\n</tr>\n<tr>\n<td>45288/3-11-2026</td>\n</tr>\n<tr>\n<td>46510/09-11-2026</td>\n</tr>\n</tbody>\n</table>\n</div>\n</div>",
-      "excerpt": false,
-      "fingerprint": "8030d987d03f8c52acb60a9feebb50a7c47b5f8ad7453d9ecbcfbc86540cabab"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/proptychiaka/epanenarxi-tou-mathimatos-anglika-i-mathimata-15-kai-22-dekemvriou/",
-      "published": "2026-12-12T13:23:50+02:00",
-      "title": "Restart of the English I course – December 15 and 22 classes",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>\n    Restart of the English I course – December 15 and 22 classes<br>\n  </h2>\n<p>Dear students,</p>\n<p>\n    The Lessons <strong>English I</strong> on <strong>December 15 and 22</strong> will be carried out according to schedule.\n  </p>\n<p><em>The Teaching<br>Anastasia Kostoula</em></p>\n</div>\n</div>",
-      "excerpt": false,
-      "fingerprint": "b3cacf4aa45c47a47c407d4a93087506b2fde79b5fe559e697ab489877037197"
-    },
-    {
-      "url": "https://philosophy.uoi.gr/proptychiaka/programma-esoterikis-kinitikotitas-aitiseis-eos-paraskevi-11-dekemvriou-2026-ora-1400/",
-      "published": "2026-12-10T11:58:33+02:00",
-      "title": "Internal mobility programme: applications to Friday, December 11, 2026, 14:00",
-      "body_html": "<div class=\"notice-body\"><div>\n<h2>Internal mobility programme: applications to Friday, December 11, 2026, 14:00</h2>\n<p>The Ministry of Education, Religious Affairs and Sports informs interested undergraduate students of the country's A.E.I., who have been admitted through examinations of a nationwide General High School (GE.L.) or Vocational High School (EPA.L.), about the internal mobility program for the spring semester of the academic year 2026-2027.</p>\n<p><strong>From Wednesday, December 9, 2026 to Friday, December 11, 2026, 14:00</strong> you can apply online for participation in the program.</p>\n<p>For more information, see the Ministry's announcement:<br>\n<a href=\"https://www.minedu.gov.gr/site/71302-09-12-26-apo-9-eos-11-dekembriou-oi-aiteseis-gia-to-programma-esoterikes-kinetikoteteas\" target=\"_blank\" rel=\"noopener noreferrer\">From 9 to 11 December applications for the internal mobility programme</a></p>\n</div>\n</div>",
-      "excerpt": false,
-      "fingerprint": "f64a46caa00f2301b366b82d7463a91fa5ccd807af6f17958f53f3f84e9e6e76"
+      "fingerprint": "643e2315a546ce8dca9d77eed675cbb1070dd91511ed7e2b45afa2da857fee25",
+      "translation_incomplete": true
     }
   ]
 }
