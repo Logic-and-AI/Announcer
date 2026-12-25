@@ -182,8 +182,8 @@ class OpusTranslator:
 
 def translate_notice(notice, translate):
     body = clean_body(notice.body, notice.url)
-    slots = [(element, field, value) for element in body.iter() for field in ("text", "tail")
-             if (value := getattr(element, field)) and value.strip()]
+    slots = [(value.getparent(), "tail" if value.is_tail else "text", str(value))
+             for value in body.xpath(".//text()") if value.strip()]
     texts = [notice.title] + [value.strip() for _, _, value in slots]
     title, *values = translate(texts)
     for (element, field, original), value in zip(slots, values, strict=True):

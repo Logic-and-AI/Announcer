@@ -60,6 +60,12 @@ async function loadAnnouncements() {
     list.replaceChildren(...cards);
     const count = cards.length === 1 ? '1 notice' : `${cards.length} notices`;
     status.replaceChildren(`${count} · Translations updated `, update);
+    if (snapshot.model === 'utter-project/EuroLLM-9B-Instruct') {
+      const link = document.createElement('a');
+      link.href = 'https://huggingface.co/utter-project/EuroLLM-9B-Instruct';
+      link.textContent = 'EuroLLM-9B-Instruct';
+      document.querySelector('footer').replaceChildren('Machine translation by ', link, ' under Apache 2.0.');
+    }
   } catch {
     status.textContent = 'English announcements are temporarily unavailable. The Greek archive is available above.';
   }

@@ -5,10 +5,11 @@ import hashlib
 import json
 import os
 from datetime import datetime
+from html import escape
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
-from pipeline import ATHENS, MODEL, OpusTranslator, get, parse_wordpress, translate_notice, web_url, write_page
+from pipeline import ATHENS, MODEL, OpusTranslator, get, parse_wordpress, plain_text, translate_notice, web_url, write_page
 
 
 SOURCE = "https://philosophy.uoi.gr/wp-json/wp/v2/posts"
@@ -41,9 +42,10 @@ def load_posts(source, download=get):
     return sorted(unique.values(), key=lambda post: post.published, reverse=True)[:COUNT]
 
 
-def make_snapshot(posts, previous, translate, *, now=None):
+def make_snapshot(posts, previous, translate, *, now=None, model=MODEL, version=None):
     previous = previous or {}
-    compatible = previous.get("schema") == SCHEMA and previous.get("model") == MODEL
+    compatible = (previous.get("schema") == SCHEMA and previous.get("model") == model
+                  and previous.get("translation_version") == version)
     saved = {entry["url"]: entry for entry in previous["announcements"]} if compatible else {}
     announcements = []
     translated_count = 0
@@ -70,21 +72,61 @@ def make_snapshot(posts, previous, translate, *, now=None):
         return previous, translated_count
     return {
         "schema": SCHEMA,
-        "model": MODEL,
+        "model": model,
+        "translation_version": version,
         "updated_at": (now or datetime.now(ATHENS)).isoformat(timespec="seconds"),
         "announcements": announcements,
     }, translated_count
+
+
+def preview_report(snapshot, previous):
+    existing = {entry["url"]: entry for entry in (previous or {}).get("announcements", [])}
+    sections = ["# English announcement translation preview", "This run did not publish any translations."]
+    for number, entry in enumerate(snapshot["announcements"], start=1):
+        sections.append(f"## Notice {number}")
+        versions = [("Current", existing.get(entry["url"])), ("EuroLLM preview", entry)]
+        for label, notice in versions:
+            if not notice:
+                continue
+            title = escape(notice["title"])
+            body = escape(plain_text(notice["body_html"])[:300])
+            sections.append(f"<p><strong>{label}</strong> · {title}</p>")
+            if body:
+                sections.append(f"<p>{body}</p>")
+        url = escape(entry["url"], quote=True)
+        sections.append(f'<p><a href="{url}">Greek original</a></p>')
+    return "\n\n".join(sections) + "\n"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--previous", type=Path, help="Previously published JSON, used to reuse translations.")
     parser.add_argument("--output", type=Path, default=Path("dist/announcements.json"))
+    parser.add_argument("--preview", action="store_true", help="Compare five samples without publishing.")
     args = parser.parse_args()
     source = os.environ.get("ANNOUNCEMENTS_SOURCE_URL") or SOURCE
     posts = load_posts(source)
     previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous and args.previous.is_file() else None
-    snapshot, count = make_snapshot(posts, previous, OpusTranslator())
+    engine = "eurollm" if args.preview else os.environ.get("ANNOUNCEMENTS_TRANSLATOR", "opus").strip().lower()
+    if engine == "eurollm":
+        from context_translation import MODEL as EURO_MODEL, VERSION, EuroLLMTranslator
+
+        model, version, translator = EURO_MODEL, VERSION, EuroLLMTranslator()
+    elif engine == "opus":
+        model, version, translator = MODEL, None, OpusTranslator()
+    else:
+        raise ValueError("Set ANNOUNCEMENTS_TRANSLATOR to opus or eurollm.")
+
+    snapshot, count = make_snapshot(posts[:5] if args.preview else posts, previous, translator,
+                                    model=model, version=version)
+    if args.preview:
+        report = preview_report(snapshot, previous)
+        if summary_path := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with Path(summary_path).open("a", encoding="utf-8") as summary:
+                summary.write(report)
+        else:
+            print(report)
+        return
     write_page(args.output, json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
     print(f"Prepared {len(posts)} announcements. Translated {count} new or edited posts.")
 
