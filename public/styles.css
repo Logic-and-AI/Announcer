@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17273a;
+  background: #f4f6f7;
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.wrap {
+  width: min(100% - 2rem, 55rem);
+  margin-inline: auto;
+}
+
+.masthead {
+  background: #15354d;
+  color: #f9fbfd;
+  border-bottom: 4px solid #7e9cae;
+}
+
+.masthead-inner {
+  min-height: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding-block: .75rem;
+}
+
+.masthead span { color: #e0eaf0; font-size: .9rem; }
+.department { color: inherit; font-weight: 650; text-decoration: none; }
+
+.page-heading { padding-block: clamp(2rem, 6vw, 3.75rem) 1.4rem; }
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.65rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+p { margin: .65rem 0; }
+.introduction { margin: .8rem 0; }
+a { color: #174e74; text-underline-offset: .17em; }
+.archive-link, .original-link { font-weight: 600; }
+.status, footer, .muted { color: #485d6d; font-size: .9rem; }
+.status { min-height: 1.5rem; margin-bottom: .85rem; }
+
+.notices { display: grid; gap: .65rem; }
+
+details {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #cad6dd;
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+}
+
+summary {
+  cursor: pointer;
+  padding: .8rem 1rem;
+  color: #15354d;
+}
+
+summary:hover { background: #edf4f8; }
+summary::marker { color: #356584; }
+summary time { margin-inline: .35rem .7rem; color: #485d6d; font-size: .86rem; }
+.notice-title { font-weight: 650; }
+
+.notice-content {
+  padding: .9rem 1rem 1.1rem;
+  border-top: 1px solid #dce5eb;
+  overflow-x: auto;
+}
+
+.notice-content table { border-collapse: collapse; }
+.notice-content :is(td, th) { padding: .35rem; border: 1px solid #cad6dd; text-align: start; }
+.notice-content pre { white-space: pre-wrap; }
+.notice-body > :first-child { margin-top: 0; }
+.original-link { display: inline-block; margin-top: .65rem; }
+
+:is(a, summary):focus-visible {
+  outline: 3px solid #2773a2;
+  outline-offset: 3px;
+  border-radius: .15rem;
+}
+
+footer { padding-block: 1.15rem 2rem; }
