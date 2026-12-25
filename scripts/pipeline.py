@@ -1,4 +1,4 @@
-"""Read and translate public WordPress posts using the Colab pipeline."""
+"""Read and format the department's public WordPress announcements."""
 
 import json
 import re
@@ -12,9 +12,6 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from lxml import html
-
-
-MODEL = "Helsinki-NLP/opus-mt-tc-big-el-en"
 
 
 ATHENS = ZoneInfo("Europe/Athens")
@@ -139,45 +136,6 @@ def split_text(text, token_count, limit=256):
         raise ValueError("An input segment exceeds the model's limit.")
     index = min(breaks, key=lambda item: abs(item - midpoint)) if breaks else midpoint
     return split_text(text[:index].strip(), token_count, limit) + split_text(text[index:].strip(), token_count, limit)
-
-
-class OpusTranslator:
-    def __init__(self):
-        self.cache = {}
-        self.model = None
-
-    def ensure_model(self):
-        if self.model is None:
-            import torch
-            from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
-
-            self.torch = torch
-            self.tokenizer = AutoTokenizer.from_pretrained(MODEL, trust_remote_code=False)
-            self.device = "cuda" if torch.cuda.is_available() else "cpu"
-            self.model = AutoModelForSeq2SeqLM.from_pretrained(MODEL, trust_remote_code=False, weights_only=True)
-            self.model.to(self.device).eval()
-
-    def __call__(self, texts):
-        greek = list(dict.fromkeys(text for text in texts if GREEK.search(text) and text not in self.cache))
-        if not greek:
-            return [self.cache.get(text, text) for text in texts]
-        self.ensure_model()
-
-        def token_count(value):
-            return len(self.tokenizer.encode(value, add_special_tokens=True))
-
-        pieces = {text: split_text(text, token_count) for text in greek}
-        missing = list(dict.fromkeys(piece for group in pieces.values() for piece in group if piece not in self.cache))
-        for start in range(0, len(missing), 8):
-            batch = missing[start:start + 8]
-            data = self.tokenizer(batch, padding=True, return_tensors="pt").to(self.device)
-            with self.torch.inference_mode():
-                tokens = self.model.generate(**data, max_new_tokens=448, num_beams=4)
-            for source, output in zip(batch, self.tokenizer.batch_decode(tokens, skip_special_tokens=True), strict=True):
-                self.cache[source] = output.strip() or source
-        for text, chunks in pieces.items():
-            self.cache[text] = " ".join(self.cache[piece] for piece in chunks)
-        return [self.cache.get(text, text) for text in texts]
 
 
 def translate_notice(notice, translate):

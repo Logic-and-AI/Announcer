@@ -9,7 +9,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
-from pipeline import ATHENS, MODEL, OpusTranslator, get, parse_wordpress, plain_text, translate_notice, web_url, write_page
+from context_translation import MODEL, VERSION, EuroLLMTranslator
+from pipeline import ATHENS, get, parse_wordpress, plain_text, translate_notice, web_url, write_page
 
 
 SOURCE = "https://philosophy.uoi.gr/wp-json/wp/v2/posts"
@@ -42,10 +43,10 @@ def load_posts(source, download=get):
     return sorted(unique.values(), key=lambda post: post.published, reverse=True)[:COUNT]
 
 
-def make_snapshot(posts, previous, translate, *, now=None, model=MODEL, version=None):
+def make_snapshot(posts, previous, translate, *, now=None):
     previous = previous or {}
-    compatible = (previous.get("schema") == SCHEMA and previous.get("model") == model
-                  and previous.get("translation_version") == version)
+    compatible = (previous.get("schema") == SCHEMA and previous.get("model") == MODEL
+                  and previous.get("translation_version") == VERSION)
     saved = {entry["url"]: entry for entry in previous["announcements"]} if compatible else {}
     announcements = []
     translated_count = 0
@@ -72,8 +73,8 @@ def make_snapshot(posts, previous, translate, *, now=None, model=MODEL, version=
         return previous, translated_count
     return {
         "schema": SCHEMA,
-        "model": model,
-        "translation_version": version,
+        "model": MODEL,
+        "translation_version": VERSION,
         "updated_at": (now or datetime.now(ATHENS)).isoformat(timespec="seconds"),
         "announcements": announcements,
     }, translated_count
@@ -107,18 +108,8 @@ def main():
     source = os.environ.get("ANNOUNCEMENTS_SOURCE_URL") or SOURCE
     posts = load_posts(source)
     previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous and args.previous.is_file() else None
-    engine = "eurollm" if args.preview else os.environ.get("ANNOUNCEMENTS_TRANSLATOR", "opus").strip().lower()
-    if engine == "eurollm":
-        from context_translation import MODEL as EURO_MODEL, VERSION, EuroLLMTranslator
-
-        model, version, translator = EURO_MODEL, VERSION, EuroLLMTranslator()
-    elif engine == "opus":
-        model, version, translator = MODEL, None, OpusTranslator()
-    else:
-        raise ValueError("Set ANNOUNCEMENTS_TRANSLATOR to opus or eurollm.")
-
-    snapshot, count = make_snapshot(posts[:5] if args.preview else posts, previous, translator,
-                                    model=model, version=version)
+    print(f"Using {MODEL}.", flush=True)
+    snapshot, count = make_snapshot(posts[:5] if args.preview else posts, previous, EuroLLMTranslator())
     if args.preview:
         report = preview_report(snapshot, previous)
         if summary_path := os.environ.get("GITHUB_STEP_SUMMARY"):

@@ -1,17 +1,12 @@
-# Preview EuroLLM for the English announcements
+# EuroLLM for the English announcements
 
-This upgrade adds an open-weight Greek-to-English option to the existing Announcer project. Its [EuroLLM-9B-Instruct model](https://huggingface.co/utter-project/EuroLLM-9B-Instruct) supports Greek and English under Apache 2.0. The GitHub runner downloads the [quantized model weights](https://huggingface.co/lmstudio-community/EuroLLM-9B-Instruct-GGUF) and runs them on its CPU. The model download is about 5.6 GB. The first run may take several minutes to install the runtime and fetch the model.
+Announcer uses [EuroLLM-9B-Instruct](https://huggingface.co/utter-project/EuroLLM-9B-Instruct) to translate the department's latest 20 announcements. It sends the title and body text together with a short university glossary, checks dates, times and course codes, and keeps the original formatting and links. The [quantized model weights](https://huggingface.co/lmstudio-community/EuroLLM-9B-Instruct-GGUF) run on GitHub Actions without an API key.
 
-The original schedule continues with OPUS-MT until you select EuroLLM for production. EuroLLM receives the title and body text in context with a short university glossary. The publisher preserves the HTML structure and links. Times, numeric dates, figures, and codes are protected and checked before any candidate is published.
+## Update the Announcer repository
 
-## Install the upgrade in the existing repository
+1. Extract the ZIP. On the main page of `Announcer`, choose **Add file → Upload files**. Drag in the `public` and `scripts` folders and `UPGRADE.md`. Commit them to `main`.
+2. Open `.github/workflows/announcements.yml` on GitHub and click the pencil icon. Replace the contents with the matching file from the ZIP and commit to `main`.
+3. Go to **Actions → Refresh English announcements → Run workflow**. Keep the branch on `main` and the mode on **refresh**. Click the green **Run workflow** button in the menu to start the job.
+4. Open the new run. When **Publish the updated data** succeeds, reload the public Netlify page. The footer will show EuroLLM once the new list loads.
 
-1. Extract the ZIP. On the main page of your `Announcer` repository, use **Add file → Upload files**. Drag the `public` and `scripts` folders from the ZIP into the upload area. Commit the updated files to `main`.
-2. In GitHub, open `.github/workflows/announcements.yml` on `main` and click **Edit this file**. Replace the contents with the matching workflow file from the ZIP. Commit to `main`.
-3. Go to **Actions → Refresh English announcements → Run workflow**, select **preview**, and start it. When it finishes, open the run’s **Summary**. It compares five recent notices with their current translations and links to the Greek originals. The preview leaves `announcements-data` untouched.
-
-## Use EuroLLM for scheduled translations
-
-After reviewing the preview, open the repository’s **Settings → Secrets and variables → Actions → Variables**. Create a repository variable called `ANNOUNCEMENTS_TRANSLATOR` with the value `eurollm`. Then start **Refresh English announcements** in **refresh** mode. GitHub will regenerate the latest 20 announcements. Later scheduled runs reuse translations for unchanged notices. The Netlify page reads the regenerated data at the same address.
-
-Set the repository variable to `opus` and run **refresh** to switch back. A failed translation or validation leaves the last published list available. Review names, deadlines, and administrative wording in the preview alongside the Greek originals. Linked attachments can be translated separately.
+The first run downloads about 5.6 GB of model weights and translates the full list. The twice-daily schedule then reuses translations for unchanged notices. The optional **preview** mode puts five sample translations in the run summary for review. A failed run leaves the last published list available.
