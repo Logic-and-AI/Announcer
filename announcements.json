@@ -2,7 +2,7 @@
   "schema": 1,
   "model": "utter-project/EuroLLM-9B-Instruct",
   "translation_version": "d570025f3cb3f2c44d5bb7181dcae8b7cedf4b7d3a68f01f8a42bd706ece8791",
-  "updated_at": "2026-12-25T20:14:46+02:00",
+  "updated_at": "2026-12-26T07:53:18+02:00",
   "announcements": [
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/epikairopoiimeno-programma-exetastikis-periodou-ianouariou-2027/",
@@ -23,11 +23,10 @@
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/exetasi-mathimatos-istoria-tou-kinimatografou-fs-te707-tetarti-20-ianouariou-2027-1100/",
       "published": "2026-12-22T12:45:07+02:00",
-      "title": "Εξέταση μαθήματος «Ιστορία του Κινηματογράφου» (ΦΣ-ΤΕ707) – Τετάρτη 20 Ιανουαρίου 2027, 11:00",
-      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p><div>\n<h2>Εξέταση μαθήματος «Ιστορία του Κινηματογράφου» (ΦΣ-ΤΕ707) – Τετάρτη 20 Ιανουαρίου 2027, 11:00</h2>\n<p>The exam for the course <strong>ΦΣ-ΤΕ707 «History of Cinema»</strong> will take place as follows:</p>\n<p><strong>Wednesday 20 January 2027, 11:00</strong><br>\nRoom 258, School of Fine Arts</p>\n</div>\n</div>",
+      "title": "Exam for the course 'History of Cinema' (ΦΣ-ΤΕ707) – Wednesday 20 January 2027, 11:00",
+      "body_html": "<div class=\"notice-body\"><div>\n<h2>Exam for the course 'History of Cinema' (ΦΣ-ΤΕ707) – Wednesday 20 January 2027, 11:00</h2>\n<p>The exam for the course <strong>ΦΣ-ΤΕ707 'History of Cinema'</strong> will take place as follows:</p>\n<p><strong>Wednesday 20 January 2027, 11:00</strong><br>\nRoom 258, School of Fine Arts</p>\n</div>\n</div>",
       "excerpt": false,
-      "fingerprint": "652a2d7ea976ec52c8bb9e69dba852469d36ba80a37c7c8120c4b8700abf09d4",
-      "translation_incomplete": true
+      "fingerprint": "652a2d7ea976ec52c8bb9e69dba852469d36ba80a37c7c8120c4b8700abf09d4"
     },
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/exetasi-mathimatos-istoria-tis-technis-v-tetarti-27-ianouariou-2027-1200-1400/",
