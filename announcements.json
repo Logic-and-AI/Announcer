@@ -2,7 +2,7 @@
   "schema": 1,
   "model": "utter-project/EuroLLM-9B-Instruct",
   "translation_version": "d570025f3cb3f2c44d5bb7181dcae8b7cedf4b7d3a68f01f8a42bd706ece8791",
-  "updated_at": "2026-12-26T07:53:18+02:00",
+  "updated_at": "2026-12-26T19:41:43+02:00",
   "announcements": [
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/epikairopoiimeno-programma-exetastikis-periodou-ianouariou-2027/",
@@ -55,11 +55,10 @@
     {
       "url": "https://philosophy.uoi.gr/proslipseis-prokiryxeis-theseon/enimerosi-endiaferomenon-gia-ti-chorigisi-kata-ta-akadimaika-eti-2017-18-2018-19-2019-20-2020-21-2021-22-2022-23-2023-24-2024-25-kai-2025-26-klironomia-theodorou-manousi/",
       "published": "2026-12-21T09:42:46+02:00",
-      "title": "Ενημέρωση ενδιαφερομένων για τη χορήγηση, κατά τα ακαδημαϊκά έτη 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25 και 2025-26 (Κληρονομία Θεοδώρου Μανούση)",
-      "body_html": "<div class=\"notice-body\"><p class=\"muted\">Some text is shown in Greek. See the original notice for the full announcement.</p></div>",
+      "title": "Information for interested parties regarding the awarding of scholarships, during the academic years 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25 and 2025-26 (Theodoros Manosis Bequest)",
+      "body_html": "<div class=\"notice-body\"></div>",
       "excerpt": true,
-      "fingerprint": "fe3c041e78b154945f0cf97960d262716243b9a42e8935d5c7e156b5595c0059",
-      "translation_incomplete": true
+      "fingerprint": "fe3c041e78b154945f0cf97960d262716243b9a42e8935d5c7e156b5595c0059"
     },
     {
       "url": "https://philosophy.uoi.gr/proptychiaka/anavoli-mathimatos-eidika-themata-archaias-ellinikis-ontologias-kai-gnosiologias-anaplirosi-tetarti-23-dekemvriou-2/",
