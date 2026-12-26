@@ -1,0 +1,61 @@
+name: Publish announcements to GitHub Pages
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Refresh English announcements]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages-announcements
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the announcements page
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check out the published translations
+        uses: actions/checkout@v5
+        with:
+          ref: announcements-data
+          path: published-data
+          persist-credentials: false
+      - name: Assemble the static site
+        run: |
+          mkdir -p _site
+          cp public/index.html public/app.js public/styles.css _site/
+          cp published-data/announcements.json _site/
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
+
